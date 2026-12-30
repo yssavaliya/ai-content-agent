@@ -1,0 +1,113 @@
+{
+  "run_id": "e3250cf9",
+  "research": {
+    "recommended_topic": "Cinematic Product Storytelling for Indian Small Businesses with Anime Aesthetics",
+    "audience_problem": "Indian small businesses struggle to create engaging product advertisements",
+    "why_now": "The growing demand for short-form content on social media platforms requires businesses to adapt and create captivating ads",
+    "hook": "Using anime aesthetics to create cinematic product storytelling",
+    "supporting_points": [
+      "Anime-inspired visuals can increase brand recognition",
+      "Cinematic storytelling can enhance product appeal"
+    ],
+    "trend_signals": [],
+    "candidate_topics": [
+      "Modern Anime Aesthetics",
+      "Cinematic Product Storytelling"
+    ],
+    "confidence": 0.5,
+    "reasoning": "The supplied brand identity and strategy emphasize the use of cinematic and anime-influenced visuals to create engaging product advertisements, making this topic a natural fit",
+    "timestamp": "2026-12-30T13:46:27.198097Z",
+    "research_id": 91
+  },
+  "planning": {
+    "ideas": [
+      {
+        "idea": "Cinematic Anime-Style Before/After Product Transformations for Indian Small Businesses",
+        "educational_score": 0.9,
+        "originality_score": 0.8,
+        "engagement_score": 0.9,
+        "relevance_score": 0.9,
+        "reasoning": "Combines cinematic storytelling with anime aesthetics to create engaging product ads"
+      },
+      {
+        "idea": "Anime-Inspired Product Storytelling Breakdowns for Small Business Owners",
+        "educational_score": 0.8,
+        "originality_score": 0.7,
+        "engagement_score": 0.8,
+        "relevance_score": 0.8,
+        "reasoning": "Provides step-by-step guidance on creating anime-style product stories"
+      },
+      {
+        "idea": "Visual Product Showcase with Anime Aesthetics for Indian Founders",
+        "educational_score": 0.7,
+        "originality_score": 0.6,
+        "engagement_score": 0.7,
+        "relevance_score": 0.7,
+        "reasoning": "Showcases products using anime-inspired visuals to enhance brand recognition"
+      }
+    ],
+    "selected_idea": {
+      "idea": "Cinematic Anime-Style Before/After Product Transformations for Indian Small Businesses",
+      "educational_score": 0.9,
+      "originality_score": 0.8,
+      "engagement_score": 0.9,
+      "relevance_score": 0.9,
+      "total_score": 3.5,
+      "reasoning": "Combines cinematic storytelling with anime aesthetics to create engaging product ads"
+    }
+  },
+  "creation": {
+    "carousel_outline": [],
+    "caption": "Transforming Indian products with cinematic anime-style storytelling. This concept showcases a fictional small business product in a before/after transformation, using a mix of vibrant colors and dramatic lighting to highlight the product's features. Check out our process and learn how to create engaging product ads! ",
+    "cta": "Learn more about our creative process",
+    "hashtags": [
+      "#animeinspiredads",
+      "#indiansmallbusiness",
+      "#producttransformation"
+    ],
+    "image_prompt": "Create a 9:16 portrait-oriented artwork image with a cinematic anime-style before/after product transformation, featuring a fictional Indian small business product with vibrant colors and dramatic lighting, using a mix of digital painting and 3D rendering techniques to create a stylized and detailed image",
+    "alt_text": "A cinematic anime-style artwork image showing a before/after product transformation of a fictional Indian small business product, with vibrant colors and dramatic lighting"
+  },
+  "review": {
+    "status": "FAIL",
+    "reasons": [
+      "Clear caption and CTA",
+      "Relevant hashtags",
+      "Accurate alt text",
+      "Feasible visual direction",
+      "The first line is 318 characters; it must be a short scroll-stopping hook (under 140)."
+    ],
+    "timestamp": "2026-12-30T13:47:07.754176Z"
+  },
+  "prediction": null,
+  "image": null,
+  "publish": {
+    "provider": "none",
+    "status": "blocked_review",
+    "published_id": "",
+    "metadata": {
+      "reasons": [
+        "Clear caption and CTA",
+        "Relevant hashtags",
+        "Accurate alt text",
+        "Feasible visual direction",
+        "The first line is 318 characters; it must be a short scroll-stopping hook (under 140)."
+      ]
+    }
+  },
+  "revisions": 2,
+  "experiment": {
+    "id": 1,
+    "arm": "control",
+    "variable": "hook-style"
+  },
+  "fallbacks": [],
+  "timing": {
+    "research_ms": 6977,
+    "planner_ms": 10536,
+    "creator_ms": 6977,
+    "reviewer_ms": 3687,
+    "revision_ms": 19349
+  },
+  "package_path": "posts/publish_package_e3250cf9.json"
+}
