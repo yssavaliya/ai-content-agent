@@ -15,7 +15,7 @@ VALID_OUTPUT = {
         "Slide 3: Share a practical step-by-step framework.",
         "Slide 4: Recap with a clear call to action.",
     ],
-    "caption": "Turn trend research into useful content.\\nHere is a practical framework for turning signals into posts people can act on.",
+    "caption": "Turn trend research into useful content.\nHere is a practical framework for turning signals into posts people can act on.",
     "cta": "Save this post and follow for more research-driven content strategy.",
     "hashtags": ["#contentstrategy", "#creatoreconomy", "#instagramtips"],
     "image_prompt": "A clean carousel cover image with bold typography reading 'Turn Trends Into Momentum', using a minimal modern layout.",
