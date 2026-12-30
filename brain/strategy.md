@@ -24,6 +24,7 @@ Make Aimagix the account that turns familiar Indian products into short, origina
 - Keep typography legible and sparse. Add exact text as an editable overlay rather than asking an image model to render it.
 - Use a consistent Aimagix mark, restrained cyan/violet accents, and a recognizable end card.
 - Avoid unsupported claims, generic motivational aphorisms, repetitive lone-hero scenes, fake testimonials, and invented campaign results.
+- Avoid the stock line *"The world only celebrates the awakening. They never see the ten thousand hours in the shadows."* Treat it as copy to avoid, not as a caption pattern.
 - Use 3–5 specific hashtags at most; include searchable product/category terms in the spoken or on-screen wording and caption.
 - Do not add copyrighted music automatically. A silent motion-graphics Reel is the safe fallback until licensed/original audio is configured.
 
