@@ -106,8 +106,6 @@ class BufferPublisher(Publisher):
         if self.profile_id:
             return self.profile_id
 
-        self._is_reel = is_reel
-
         headers = {
             "Authorization": f"Bearer {self.access_token}",
             "Content-Type": "application/json",
@@ -224,6 +222,7 @@ class BufferPublisher(Publisher):
 
         # Instagram Reels do not support a first comment through Buffer's API.
         is_reel = (package.get("image") or {}).get("media_type") == "video"
+        self._is_reel = is_reel
         first_comment = None if is_reel else creation.get("first_comment")
         if not first_comment and not is_reel:
             cta = creation.get("cta") or ""
