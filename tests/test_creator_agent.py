@@ -49,6 +49,11 @@ class CreatorAgentTests(unittest.TestCase):
         self.assertEqual(result["alt_text"], VALID_OUTPUT["alt_text"])
         self.assertEqual(result["hashtags"], VALID_OUTPUT["hashtags"])
 
+    def test_null_carousel_outline_is_normalized_for_single_image_reel(self):
+        payload = dict(VALID_OUTPUT, carousel_outline=None)
+        result = CreatorAgent._validate_payload(CreatorAgent(), payload)
+        self.assertEqual(result["carousel_outline"], [])
+
     def test_execute_raises_on_malformed_json(self):
         client = MagicMock(spec=OpenCodeClient)
         client.run.return_value.stdout = "{invalid json}"
