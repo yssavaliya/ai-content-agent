@@ -106,6 +106,8 @@ class BufferPublisher(Publisher):
         if self.profile_id:
             return self.profile_id
 
+        self._is_reel = (package.get("image") or {}).get("media_type") == "video"
+
         headers = {
             "Authorization": f"Bearer {self.access_token}",
             "Content-Type": "application/json",
@@ -161,7 +163,8 @@ class BufferPublisher(Publisher):
 
         Raises PublishUnavailable for plan limits and RuntimeError for failures no other mode can fix.
         """
-        instagram_meta: dict[str, Any] = {"type": "post", "shouldShareToFeed": True}
+        is_reel = getattr(self, "_is_reel", False)
+        instagram_meta: dict[str, Any] = {"type": "reel" if is_reel else "post", "shouldShareToFeed": True}
         if first_comment:
             instagram_meta["firstComment"] = first_comment
         variables: dict[str, Any] = {
@@ -170,7 +173,7 @@ class BufferPublisher(Publisher):
                 "text": caption,
                 "schedulingType": "automatic",
                 "mode": mode,
-                "assets": [{"image": {"url": media_url}}],
+                "assets": [{"video": {"url": media_url, "metadata": {"thumbnailOffset": 1000}}}] if is_reel else [{"image": {"url": media_url}}],
                 "metadata": {"instagram": instagram_meta},
             }
         }
@@ -220,7 +223,7 @@ class BufferPublisher(Publisher):
         caption = build_caption(creation.get("caption", ""), creation.get("hashtags"))
 
         # Conversation-seeding first comment to build early engagement
-        first_comment = creation.get("first_comment")
+        first_comment = None if (package.get("image") or {}).get("media_type") == "video" else creation.get("first_comment")
         if not first_comment:
             cta = creation.get("cta") or ""
             if cta:
