@@ -1,0 +1,147 @@
+{
+  "run_id": "b51437e4",
+  "research": {
+    "recommended_topic": "Cinematic Product Storytelling for Indian Small Businesses with Anime Aesthetics",
+    "audience_problem": "Indian small businesses struggle to create engaging product advertisements",
+    "why_now": "The growing demand for short-form content on social media platforms requires businesses to adapt and create captivating ads",
+    "hook": "Using anime aesthetics to create cinematic product storytelling",
+    "supporting_points": [
+      "Anime-inspired visuals can increase brand recognition",
+      "Cinematic storytelling can enhance product appeal"
+    ],
+    "trend_signals": [],
+    "candidate_topics": [
+      "Modern Anime Aesthetics",
+      "Cinematic Product Storytelling"
+    ],
+    "confidence": 0.5,
+    "reasoning": "The supplied brand identity and strategy emphasize the use of cinematic and anime-influenced visuals to create engaging product advertisements, making this topic a natural fit",
+    "timestamp": "2026-12-30T19:07:06.219649Z",
+    "research_id": 93
+  },
+  "planning": {
+    "ideas": [
+      {
+        "idea": "Anime-style before/after product transformations for Indian small businesses",
+        "educational_score": 0.7,
+        "originality_score": 0.9,
+        "engagement_score": 0.8,
+        "relevance_score": 0.8,
+        "reasoning": "Combines cinematic storytelling with anime aesthetics"
+      },
+      {
+        "idea": "Cinematic product storytelling with anime-inspired visuals and Hindi captions",
+        "educational_score": 0.8,
+        "originality_score": 0.7,
+        "engagement_score": 0.9,
+        "relevance_score": 0.8,
+        "reasoning": "Targets Indian audience with engaging visuals and local language"
+      },
+      {
+        "idea": "Spec ads for fictional Indian products using anime aesthetics and motion graphics",
+        "educational_score": 0.6,
+        "originality_score": 0.8,
+        "engagement_score": 0.7,
+        "relevance_score": 0.9,
+        "reasoning": "Showcases creative possibilities for Indian small businesses"
+      }
+    ],
+    "selected_idea": {
+      "idea": "Anime-style before/after product transformations for Indian small businesses",
+      "educational_score": 0.7,
+      "originality_score": 0.9,
+      "engagement_score": 0.8,
+      "relevance_score": 0.8,
+      "total_score": 3.2,
+      "reasoning": "Combines cinematic storytelling with anime aesthetics"
+    }
+  },
+  "creation": {
+    "carousel_outline": [],
+    "caption": "Anime-style product reveal",
+    "cta": "See how we transform Indian products into cinematic ads",
+    "hashtags": [
+      "producttransformation",
+      "animeinspired",
+      "indiansmallbusiness",
+      "advertisingconcepts"
+    ],
+    "image_prompt": "A 9:16 portrait-format image of a fictional Indian product, such as a colorful tea box or a vibrant textile, with a bold anime-style illustration of the product transforming into a more vibrant or stylized version, using a warm and inviting color palette with golden lighting and soft shadows, and a shallow depth of field to emphasize the product",
+    "alt_text": "A colorful illustration of a tea box transforming into a more vibrant version"
+  },
+  "review": {
+    "status": "PASS",
+    "reasons": [
+      "clear caption",
+      "specific hashtags",
+      "accurate alt text",
+      "feasible visual direction"
+    ],
+    "timestamp": "2026-12-30T19:07:35.484658Z"
+  },
+  "prediction": {
+    "virality_score": 60,
+    "virality_label": "MEDIUM",
+    "virality_probability": 0.55,
+    "key_factors": [
+      "unique anime-style product reveal",
+      "relatable to Indian small businesses",
+      "clear caption and specific hashtags"
+    ],
+    "risks": [
+      "low engagement history of recent posts",
+      "competition from established advertising and anime-inspired content creators"
+    ],
+    "reasoning": "The post's unique blend of anime-style product reveal and its relevance to Indian small businesses could generate interest and engagement. However, the account's history of low engagement and the competitive nature of the advertising and anime-inspired content spaces pose significant risks to its virality.",
+    "timestamp": "2026-12-30T19:07:41.511348Z"
+  },
+  "image": {
+    "provider": "cloudflare",
+    "prompt": "A 9:16 portrait-format image of a fictional Indian product, such as a colorful tea box or a vibrant textile, with a bold anime-style illustration of the product transforming into a more vibrant or stylized version, using a warm and inviting color palette with golden lighting and soft shadows, and a shallow depth of field to emphasize the product",
+    "file_path": "images/2026/12/30/cloudflare_flux_190744_928624.jpg",
+    "metadata": {
+      "provider": "cloudflare",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "steps": 4,
+      "width": 1024,
+      "height": 1024,
+      "dimensions": "1024x1024",
+      "format": "JPEG",
+      "watermark": false,
+      "created_at": "2026-12-30T19:07:44Z",
+      "chain_tried": []
+    },
+    "headline": "Anime-style product reveal",
+    "video_path": "images/reels/b51437e4.mp4",
+    "media_type": "video"
+  },
+  "publish": {
+    "provider": "dry-run",
+    "status": "dry-run",
+    "published_id": "dry-20261230190748",
+    "metadata": {
+      "package_path": "posts/publish_package_b51437e4.json",
+      "simulated": true,
+      "created_at": "2026-12-30T19:07:48Z",
+      "kit_path": "posts/post_kit_b51437e4.md"
+    }
+  },
+  "fallbacks": [],
+  "revisions": 0,
+  "experiment": {
+    "id": 1,
+    "arm": "control",
+    "variable": "hook-style"
+  },
+  "package_path": "posts/publish_package_b51437e4.json",
+  "timing": {
+    "research_ms": 3,
+    "planner_ms": 17456,
+    "creator_ms": 6633,
+    "reviewer_ms": 5032,
+    "predictor_ms": 6025,
+    "image_ms": 3421,
+    "publish_ms": 3609,
+    "total_ms": 42179
+  }
+}
