@@ -20,7 +20,7 @@ def render_post_kit(package: dict[str, Any]) -> str:
 
     hashtags = creation.get("hashtags") or []
     outline = creation.get("carousel_outline") or []
-    media = image.get("media_url") or image.get("file_path") or "(no image generated)"
+    media = image.get("media_url") or image.get("video_path") or image.get("file_path") or "(no media generated)"
     lines = [
         f"# Instagram post kit: {research.get('recommended_topic') or 'untitled'}",
         "",
