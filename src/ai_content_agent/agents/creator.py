@@ -90,7 +90,12 @@ class CreatorAgent(BaseAgent):
         for attempt in range(1, self.max_attempts + 1):
             raw = ""
             try:
-                response = self.opencode_client.run([], input_text=prompt_text, label=self.name)
+                attempt_prompt = prompt_text if attempt == 1 else (
+                    f"{prompt_text}\n\nRETRY: The previous draft failed validation: {last_error}. "
+                    "Rewrite the caption so its first non-empty line is a concise hook of at most 140 characters. "
+                    "Put any supporting caption text on later lines. Return the complete required JSON object only."
+                )
+                response = self.opencode_client.run([], input_text=attempt_prompt, label=self.name)
                 raw = response.stdout or ""
                 payload = json.loads(extract_json_text(raw))
                 validated = self._validate_payload(payload)
@@ -135,6 +140,15 @@ class CreatorAgent(BaseAgent):
         for field in ("caption", "cta", "image_prompt", "alt_text"):
             if not isinstance(payload[field], str) or not payload[field].strip():
                 raise ValueError(f"{field} must be a non-empty string")
+
+        first_caption_line = next(
+            (line.strip() for line in payload["caption"].splitlines() if line.strip()),
+            "",
+        )
+        if len(first_caption_line) > 140:
+            raise ValueError(
+                f"caption first line must be 140 characters or fewer (got {len(first_caption_line)})"
+            )
 
         if not isinstance(payload["hashtags"], list) or not payload["hashtags"]:
             raise ValueError("hashtags must be a non-empty list")
