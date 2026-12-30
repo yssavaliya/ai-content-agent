@@ -86,6 +86,13 @@ class ReviewerAgentTests(unittest.TestCase):
         self.assertLessEqual(result["timestamp"], after)
         self.assertNotEqual(result["timestamp"], "2020-01-01T00:00:00Z")
 
+    def test_non_string_status_is_a_validation_error_not_a_type_error(self):
+        with self.assertRaisesRegex(ValueError, "status must be either PASS or FAIL"):
+            ReviewerAgent._validate_payload(
+                ReviewerAgent(),
+                {"status": ["PASS"], "reasons": ["Reason"], "timestamp": ""},
+            )
+
     def test_execute_raises_on_malformed_json(self):
         client = MagicMock(spec=OpenCodeClient)
         client.run.return_value.stdout = "{invalid json}"

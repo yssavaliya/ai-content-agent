@@ -122,8 +122,12 @@ class CreatorAgent(BaseAgent):
             if field not in payload:
                 raise ValueError(f"Missing required creator field: {field}")
 
-        if not isinstance(payload["carousel_outline"], list) or not payload["carousel_outline"]:
-            raise ValueError("carousel_outline must be a non-empty list")
+        # A single-image Reel has no carousel slides. Some models express that as null;
+        # normalize it to an empty list so the rest of the package stays consistently typed.
+        if payload["carousel_outline"] is None:
+            payload["carousel_outline"] = []
+        if not isinstance(payload["carousel_outline"], list):
+            raise ValueError("carousel_outline must be a list")
         for slide in payload["carousel_outline"]:
             if not isinstance(slide, str) or not slide.strip():
                 raise ValueError("carousel_outline must contain non-empty strings")
