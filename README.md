@@ -2,6 +2,39 @@
 
 An autonomous Instagram content system. It researches a topic, plans and scores content ideas, drafts a publish-ready post, reviews it against the brand constitution, generates a lead image, publishes to Instagram, collects insights, and runs a Scientist learning loop that updates the content strategy from measured evidence.
 
+## Aimagix daily Reel mode
+
+The `aimagix-autopilot` branch adapts this project for `@aimagix.studio`:
+
+- GitHub Actions starts the daily workflow at 17:30 IST.
+- The content image is generated in a 9:16 layout and rendered by FFmpeg into an 8-second MP4 with a slow push-in and Aimagix title/end-card overlay.
+- The Buffer publisher attaches the MP4 as an Instagram Reel, not as an image post. It deliberately does not add an automated first comment to Reels.
+- The existing daily scheduler collects available metrics and runs the Scientist before creating the next post. The separate analytics workflow collects metrics and refreshes the dashboard.
+- If rendering fails, the run fails closed rather than silently publishing a still image.
+- No copyrighted music is added. The generated Reel is silent until original or licensed audio is configured.
+
+### One-time GitHub Actions setup
+
+Add these under **Repository → Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Purpose |
+| --- | --- |
+| `BUFFER_ACCESS_TOKEN` | Buffer API key. Required for unattended publishing. |
+| `GROQ_API_KEY` | Free-tier text generation provider for the creative agents. |
+| `CLOUDFLARE_ACCOUNT_ID` | Optional image-generation provider account. |
+| `CLOUDFLARE_API_TOKEN` | Optional Workers AI / image-generation token with the required model permissions. |
+| `INSTAGRAM_ACCESS_TOKEN` | Optional first-party Instagram Insights access token. |
+| `INSTAGRAM_ACCOUNT_ID` | Optional Instagram professional account ID for Insights. |
+| `INSTAGRAM_ANALYTICS_ENABLED` | Set to `true` when the two Instagram Insights credentials are configured. |
+
+The Buffer channel ID for `@aimagix.studio` is preconfigured in the workflow; set `BUFFER_PROFILE_ID` only if that channel changes. GitHub's built-in Actions token is used to host the MP4 in this public repository, so no separate media-host token is needed.
+
+Optional repository secret `BUFFER_SCHEDULE_TIME_UTC` accepts `HH:MM` in UTC if you want Buffer to publish at a fixed daily time. Without it, the Reel is shared when the workflow finishes. GitHub scheduled workflows can start late, so a fixed Buffer time is preferable.
+
+**Cost boundary:** GitHub Actions for a public repository, Buffer API access on the Free plan, and the included FFmpeg/Pillow tooling do not require a paid automation subscription. AI generation depends on third-party free-tier quotas and availability; it is not unlimited or guaranteed. If no text/image provider responds, the project may use its deterministic fallback or fail its creative-quality checks rather than inventing an AI result.
+
+**Analytics caveat:** first-party Instagram Insights is preferred when configured. Buffer documents its post-metrics API as experimental and does not promise the full Insights dataset. Learning recommendations are therefore evidence-gated and will wait for enough valid observations.
+
 ## What is included
 
 - Six LLM-backed agents that each shell out to the `opencode` CLI as a subprocess and validate strict JSON output:
