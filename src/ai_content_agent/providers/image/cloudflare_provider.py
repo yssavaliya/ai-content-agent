@@ -87,9 +87,9 @@ class CloudflareImageProvider(BaseImageProvider):
 
         url = f"{API_BASE}/{self.account_id}/ai/run/{self.model}"
         headers = {"Authorization": f"Bearer {self.api_token}", "Content-Type": "application/json"}
-        dimensions = {"1:1": (1024, 1024), "4:5": (896, 1120), "9:16": (768, 1360), "16:9": (1360, 768)}
-        width, height = dimensions[request.aspect_ratio]
-        body = {"prompt": self._prompt(request.prompt), "steps": self.steps, "width": width, "height": height}
+        # FLUX.1 Schnell ignores/rejects explicit width and height; keep its native square output.
+        # The Reel renderer crops a deliberately center-composed image into the 9:16 canvas.
+        body = {"prompt": self._prompt(request.prompt), "steps": self.steps}
         last_error = "no attempt made"
         for attempt in range(1, self.max_attempts + 1):
             try:
