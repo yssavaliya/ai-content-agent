@@ -34,7 +34,7 @@ class CloudflareImageProvider(BaseImageProvider):
     """
 
     name = "cloudflare"
-    _ASPECTS = {"1:1", "4:5", "16:9"}
+    _ASPECTS = {"1:1", "4:5", "9:16", "16:9"}
 
     def __init__(
         self,
@@ -87,7 +87,9 @@ class CloudflareImageProvider(BaseImageProvider):
 
         url = f"{API_BASE}/{self.account_id}/ai/run/{self.model}"
         headers = {"Authorization": f"Bearer {self.api_token}", "Content-Type": "application/json"}
-        body = {"prompt": self._prompt(request.prompt), "steps": self.steps}
+        dimensions = {"1:1": (1024, 1024), "4:5": (896, 1120), "9:16": (768, 1360), "16:9": (1360, 768)}
+        width, height = dimensions[request.aspect_ratio]
+        body = {"prompt": self._prompt(request.prompt), "steps": self.steps, "width": width, "height": height}
         last_error = "no attempt made"
         for attempt in range(1, self.max_attempts + 1):
             try:
