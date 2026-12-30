@@ -95,7 +95,7 @@ def render_reel(source_image: str | Path, output_video: str | Path, headline: st
     command = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-loop", "1", "-i", str(source),
-        "-i", str(overlay),
+        "-loop", "1", "-i", str(overlay),
         "-filter_complex", f"[0:v]{vf}[bg];[bg][1:v]overlay=0:0:shortest=1,format=yuv420p[v]",
         "-map", "[v]", "-t", str(DURATION_SECONDS), "-r", str(FPS),
         "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
