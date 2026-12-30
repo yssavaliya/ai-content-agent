@@ -299,14 +299,15 @@ class PipelineTests(unittest.TestCase):
 
         result = pipeline.run()
 
-        self.assertEqual(result["fallbacks"], ["reviewer", "predictor"])
+        self.assertEqual(result["publish"]["status"], "blocked_review")
+        self.assertEqual(result["fallbacks"], ["reviewer"])
         self.assertEqual(result["review"]["source"], "procedural_fallback")
         self.assertIn("NOT produced by a model", result["review"]["reasons"][0])
-        self.assertEqual(result["prediction"]["virality_score"], 50)
-        self.assertEqual(result["prediction"]["source"], "procedural_fallback")
-        subject = notifier.send_success.call_args.kwargs["subject"]
-        self.assertIn("template fallback content", subject)
-        self.assertIn("reviewer, predictor", notifier.send_success.call_args.kwargs["body"])
+        self.assertIsNone(result["prediction"])
+        self.assertIsNone(result["image"])
+        notifier.send_failure.assert_called_once()
+        self.assertIn("reviewer", notifier.send_failure.call_args.kwargs["body"])
+        notifier.send_success.assert_not_called()
 
     def test_duplicate_caption_is_retried_with_avoid_list_then_blocked(self):
         first = self._build_pipeline().run()
@@ -352,9 +353,12 @@ class PipelineTests(unittest.TestCase):
         first = self._llm_down_pipeline().run()
         second = self._llm_down_pipeline().run()
 
-        self.assertEqual(first["publish"]["status"], "dry-run")
-        self.assertEqual(second["publish"]["status"], "dry-run")  # a fresh variant, not a blocked repeat
+        self.assertEqual(first["publish"]["status"], "blocked_review")
+        self.assertEqual(second["publish"]["status"], "blocked_review")  # offline templates are never auto-approved
+        self.assertEqual(first["fallbacks"], ["creator"])
         self.assertEqual(second["fallbacks"], ["creator"])
+        self.assertIsNone(first["image"])
+        self.assertIsNone(second["image"])
         self.assertNotEqual(first["creation"]["caption"], second["creation"]["caption"])
         connection = sqlite3.connect(self.db_path)
         try:  # rejected variants are never stored
@@ -428,11 +432,12 @@ class PipelineTests(unittest.TestCase):
         with patch.dict(os.environ, env), patch("requests.post", side_effect=requests.ConnectionError("no network")):
             result = ContentPipeline().run()
 
-        self.assertEqual(result["publish"]["status"], "dry-run")
-        self.assertEqual(result["fallbacks"], ["research", "planner", "creator", "reviewer", "predictor"])
+        self.assertEqual(result["publish"]["status"], "blocked_review")
+        self.assertEqual(result["fallbacks"], ["research", "planner", "creator", "reviewer"])
         self.assertTrue(result["creation"]["caption"])
         self.assertEqual(result["review"]["source"], "procedural_fallback")
-        self.assertTrue(Path(result["image"]["file_path"]).exists())
+        self.assertIsNone(result["image"])
+        self.assertIsNone(result["prediction"])
 
     def test_research_prompt_lists_recent_topics_so_a_new_run_picks_another(self):
         first = self._build_pipeline()

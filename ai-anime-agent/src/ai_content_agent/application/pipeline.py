@@ -378,6 +378,18 @@ class ContentPipeline:
             timing["revision_ms"] = timing.get("revision_ms", 0) + int((time.perf_counter() - stage_start) * 1000)
         self._revisions = revisions
 
+        if self._fallbacks:
+            reasons = [
+                "Automated AI validation is incomplete. These stages used procedural fallback output: "
+                + ", ".join(self._fallbacks)
+                + ". Nothing may be published until every required AI stage succeeds."
+            ]
+            logger.warning("::warning::[Pipeline %s] blocking content because fallback stages were used: %s", run_id, self._fallbacks)
+            return self._blocked_package(
+                run_id, creator_output_id, research_results, planner_results, creator_results,
+                reviewer_results, timing, status="blocked_review", reasons=reasons,
+            )
+
         if reviewer_results["status"] != "PASS":
             logger.warning(
                 "::warning::[Pipeline %s] ReviewerAgent returned %s; skipping image and publish",

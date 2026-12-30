@@ -81,7 +81,12 @@ class ReviewerAgent(BaseAgent):
         for attempt in range(1, self.max_attempts + 1):
             raw = ""
             try:
-                response = self.opencode_client.run([], input_text=prompt_text, label=self.name)
+                attempt_prompt = prompt_text if attempt == 1 else (
+                    f"{prompt_text}\\n\\nRETRY: The previous response failed validation: {last_error}. "
+                    'Return exactly {"status":"PASS" or "FAIL","reasons":["short finding"],"timestamp":"ISO-8601"}. '
+                    "The status value MUST be the literal string PASS or FAIL, never an explanation or array. No markdown."
+                )
+                response = self.opencode_client.run([], input_text=attempt_prompt, label=self.name)
                 raw = response.stdout or ""
                 payload = json.loads(extract_json_text(raw))
                 validated = self._validate_payload(payload)

@@ -72,7 +72,12 @@ class PlannerAgent(BaseAgent):
         for attempt in range(1, self.max_attempts + 1):
             raw = ""
             try:
-                response = self.opencode_client.run([], input_text=prompt_text, label=self.name)
+                attempt_prompt = prompt_text if attempt == 1 else (
+                    f"{prompt_text}\\n\\nRETRY: The previous response failed validation: {last_error}. "
+                    "Return exactly one complete JSON object with a non-empty ideas array and selected_idea object. "
+                    "Each idea must include all four numeric scores. Keep each idea concise. No prose or markdown."
+                )
+                response = self.opencode_client.run([], input_text=attempt_prompt, label=self.name)
                 raw = response.stdout or ""
                 payload = json.loads(extract_json_text(raw))
                 validated = self._validate_payload(payload)
@@ -92,9 +97,8 @@ class PlannerAgent(BaseAgent):
         if not isinstance(payload, dict):
             raise ValueError("Planner output must be a JSON object")
 
-        for field in ("ideas", "selected_idea"):
-            if field not in payload:
-                raise ValueError(f"Missing required planner field: {field}")
+        if "ideas" not in payload:
+            raise ValueError("Missing required planner field: ideas")
 
         ideas = payload["ideas"]
         if not isinstance(ideas, list) or not ideas:
@@ -104,9 +108,18 @@ class PlannerAgent(BaseAgent):
                 raise ValueError("Each planner idea must be a JSON object")
             self._validate_scored_idea(idea, "idea")
 
-        selected_idea = payload["selected_idea"]
-        if not isinstance(selected_idea, dict):
-            raise ValueError("selected_idea must be a JSON object")
+        selected_idea = payload.get("selected_idea")
+        if not isinstance(selected_idea, dict) or not isinstance(selected_idea.get("idea"), str) or not selected_idea["idea"].strip():
+            # The model's scored candidates are the evidence. Select the highest-scoring candidate deterministically
+            # when it omits the separate winner object; do not invent an idea or any scores.
+            selected_idea = max(
+                ideas,
+                key=lambda idea: sum(float(idea[field]) for field in SCORE_FIELDS)
+                if all(isinstance(idea.get(field), (int, float)) for field in SCORE_FIELDS) else float("-inf"),
+            ).copy()
+            selected_idea["total_score"] = sum(float(selected_idea[field]) for field in SCORE_FIELDS)
+            selected_idea.setdefault("reasoning", "Selected as the highest-scoring model-generated candidate.")
+            payload["selected_idea"] = selected_idea
         self._fill_scores_from_ideas(selected_idea, ideas)
         self._validate_scored_idea(selected_idea, "selected_idea")
 

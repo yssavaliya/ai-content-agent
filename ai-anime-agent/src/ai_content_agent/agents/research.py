@@ -91,7 +91,12 @@ class ResearchAgent(BaseAgent):
         for attempt in range(1, self.max_attempts + 1):
             raw = ""
             try:
-                response = self.opencode_client.run([], input_text=prompt_text, label=self.name)
+                attempt_prompt = prompt_text if attempt == 1 else (
+                    f"{prompt_text}\\n\\nRETRY: The previous response failed validation: {last_error}. "
+                    "Return one complete JSON object only. Include every required key. Use [] for trend_signals "
+                    "when no verified signals were supplied. Do not add prose or markdown."
+                )
+                response = self.opencode_client.run([], input_text=attempt_prompt, label=self.name)
                 raw = response.stdout or ""
                 payload = json.loads(extract_json_text(raw))
                 validated = self._validate_payload(payload)
@@ -119,7 +124,6 @@ class ResearchAgent(BaseAgent):
             "why_now",
             "hook",
             "supporting_points",
-            "trend_signals",
             "candidate_topics",
             "confidence",
             "reasoning",
@@ -142,8 +146,9 @@ class ResearchAgent(BaseAgent):
         for point in payload["supporting_points"]:
             if not isinstance(point, str) or not point.strip():
                 raise ValueError("supporting_points must contain non-empty strings")
-        if not isinstance(payload["trend_signals"], list) or not payload["trend_signals"]:
-            raise ValueError("trend_signals must be a non-empty list")
+        payload.setdefault("trend_signals", [])
+        if not isinstance(payload["trend_signals"], list):
+            raise ValueError("trend_signals must be a list")
         for signal in payload["trend_signals"]:
             if not isinstance(signal, str) or not signal.strip():
                 raise ValueError("trend_signals must contain non-empty strings")
