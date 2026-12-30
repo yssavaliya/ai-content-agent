@@ -36,7 +36,7 @@ class AutoImageProvider(BaseImageProvider):
     def validate(self, request: ImageRequest) -> None:
         if not request.prompt.strip():
             raise ValueError("Image prompt must not be empty")
-        if request.aspect_ratio not in {"1:1", "4:5", "16:9"}:
+        if request.aspect_ratio not in {"1:1", "4:5", "9:16", "16:9"}:
             raise ValueError(f"Unsupported aspect ratio: {request.aspect_ratio}")
 
     @staticmethod
