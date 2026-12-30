@@ -826,7 +826,7 @@ class ContentPipeline:
             video_path = render_reel(
                 Path(image["file_path"]),
                 Path("images") / "reels" / f"{run_id}.mp4",
-                self._headline(str((package_creation := image.get("headline") or ""))),
+                self._headline(str(image.get("headline") or "")),
             )
             host = GitHubRawImageHost(
                 repo=settings.media_host_repo,
