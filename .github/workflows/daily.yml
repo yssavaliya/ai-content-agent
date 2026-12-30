@@ -45,7 +45,8 @@ jobs:
       INSTAGRAM_API_VERSION: ${{ secrets.INSTAGRAM_API_VERSION }}
       INSTAGRAM_PUBLISH_ENABLED: ${{ secrets.INSTAGRAM_PUBLISH_ENABLED }}
       BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
-      BUFFER_PROFILE_ID: ${{ secrets.BUFFER_PROFILE_ID }}
+      # Confirmed connected Buffer channel for @aimagix.studio; override with a repo secret if it changes.
+      BUFFER_PROFILE_ID: ${{ secrets.BUFFER_PROFILE_ID || '6ae249e62f1f5ed6480116ab' }}
       BUFFER_SCHEDULE_TIME_UTC: ${{ secrets.BUFFER_SCHEDULE_TIME_UTC }}
       INSTAGRAM_ANALYTICS_ENABLED: ${{ secrets.INSTAGRAM_ANALYTICS_ENABLED }}
       MEDIA_HOST: ${{ secrets.MEDIA_HOST || 'github' }}
