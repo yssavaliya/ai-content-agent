@@ -106,7 +106,7 @@ class BufferPublisher(Publisher):
         if self.profile_id:
             return self.profile_id
 
-        self._is_reel = (package.get("image") or {}).get("media_type") == "video"
+        self._is_reel = is_reel
 
         headers = {
             "Authorization": f"Bearer {self.access_token}",
@@ -222,16 +222,15 @@ class BufferPublisher(Publisher):
         creation = package.get("creation") or {}
         caption = build_caption(creation.get("caption", ""), creation.get("hashtags"))
 
-        # Conversation-seeding first comment to build early engagement
-        first_comment = None if (package.get("image") or {}).get("media_type") == "video" else creation.get("first_comment")
-        if not first_comment:
+        # Instagram Reels do not support a first comment through Buffer's API.
+        is_reel = (package.get("image") or {}).get("media_type") == "video"
+        first_comment = None if is_reel else creation.get("first_comment")
+        if not first_comment and not is_reel:
             cta = creation.get("cta") or ""
             if cta:
-                first_comment = f"Drop your thoughts below 👇 {cta}"
+                first_comment = f"Drop your thoughts below {cta}"
             else:
-                first_comment = (
-                    "Drop your thoughts below 👇 What is the #1 project or skill you are locking into this week? ⚔️"
-                )
+                first_comment = "Tell us what you would like to see next."
 
         channel_id = self._resolve_channel_id()
         if not channel_id:
