@@ -158,6 +158,25 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(Path("posts").exists())
         self.assertTrue(Path(result["image"]["file_path"]).exists())
 
+    def test_dry_run_renders_and_includes_reel_preview_without_publishing(self):
+        pipeline = self._build_pipeline()
+
+        def fake_render(source_image, output_video, headline):
+            output = Path(output_video)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(b"test mp4 preview")
+            return output
+
+        with patch("ai_content_agent.application.pipeline.render_reel", side_effect=fake_render) as renderer:
+            result = pipeline.run()
+
+        renderer.assert_called_once()
+        self.assertEqual(result["publish"]["status"], "dry-run")
+        self.assertEqual(result["image"]["media_type"], "video")
+        self.assertTrue(Path(result["image"]["video_path"]).is_file())
+        kit = Path(result["publish"]["metadata"]["kit_path"]).read_text(encoding="utf-8")
+        self.assertIn(result["image"]["video_path"], kit)
+
     def test_run_pipeline_links_research_id(self):
         pipeline = self._build_pipeline()
         result = pipeline.run()
