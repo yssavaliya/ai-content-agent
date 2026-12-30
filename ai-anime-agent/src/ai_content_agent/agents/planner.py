@@ -73,9 +73,9 @@ class PlannerAgent(BaseAgent):
             raw = ""
             try:
                 attempt_prompt = prompt_text if attempt == 1 else (
-                    f"{prompt_text}\\n\\nRETRY: The previous response failed validation: {last_error}. "
+                    f"{prompt_text}\n\nRETRY: The previous response failed validation: {last_error}. "
                     "Return exactly one complete JSON object with a non-empty ideas array and selected_idea object. "
-                    "Each idea must include all four numeric scores. Keep each idea concise. No prose or markdown."
+                    "Each idea must include all four numeric scores: educational_score, originality_score, engagement_score, relevance_score. Use valid strict JSON with double quotes for every key and string. Never put a backslash before an apostrophe. Keep each idea concise. No prose or markdown."
                 )
                 response = self.opencode_client.run([], input_text=attempt_prompt, label=self.name)
                 raw = response.stdout or ""
