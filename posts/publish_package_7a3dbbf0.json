@@ -1,0 +1,125 @@
+{
+  "run_id": "7a3dbbf0",
+  "research": {
+    "recommended_topic": "Cinematic Product Storytelling for Indian Small Businesses with Anime Aesthetics",
+    "audience_problem": "Indian small businesses struggle to create engaging product advertisements",
+    "why_now": "The growing demand for short-form content on social media platforms requires businesses to adapt and create captivating ads",
+    "hook": "Using anime aesthetics to create cinematic product storytelling",
+    "supporting_points": [
+      "Anime-inspired visuals can increase brand recognition",
+      "Cinematic storytelling can enhance product appeal"
+    ],
+    "trend_signals": [],
+    "candidate_topics": [
+      "Modern Anime Aesthetics",
+      "Cinematic Product Storytelling"
+    ],
+    "confidence": 0.5,
+    "reasoning": "The supplied brand identity and strategy emphasize the use of cinematic and anime-influenced visuals to create engaging product advertisements, making this topic a natural fit",
+    "timestamp": "2026-12-30T13:58:05.817904Z",
+    "research_id": 92
+  },
+  "planning": {
+    "ideas": [
+      {
+        "idea": "Anime-inspired cinematic ads for Indian small businesses showcasing product transformations with before/after comparisons and English-Hindi captions explaining the creative process and its benefits for brand recognition and product appeal.",
+        "educational_score": 0.7,
+        "originality_score": 0.8,
+        "engagement_score": 0.9,
+        "relevance_score": 0.8,
+        "reasoning": "Combines anime aesthetics with cinematic storytelling for engaging ads."
+      },
+      {
+        "idea": "Reels highlighting the making of anime-style product ads, focusing on specific creative decisions, and prompting viewers to share their favorite visual styles or anime influences.",
+        "educational_score": 0.9,
+        "originality_score": 0.7,
+        "engagement_score": 0.8,
+        "relevance_score": 0.7,
+        "reasoning": "Educates the audience on the ad creation process and encourages interaction."
+      },
+      {
+        "idea": "Spec ads for fictional Indian products using anime aesthetics, with captions discussing the concept, target audience, and potential impact on brand recognition, and asking viewers about their thoughts on the ad's effectiveness.",
+        "educational_score": 0.8,
+        "originality_score": 0.9,
+        "engagement_score": 0.8,
+        "relevance_score": 0.8,
+        "reasoning": "Applies anime aesthetics to fictional products and sparks discussion on ad effectiveness."
+      }
+    ],
+    "selected_idea": {
+      "idea": "Anime-inspired cinematic ads for Indian small businesses showcasing product transformations with before/after comparisons and English-Hindi captions explaining the creative process and its benefits for brand recognition and product appeal.",
+      "educational_score": 0.7,
+      "originality_score": 0.8,
+      "engagement_score": 0.9,
+      "relevance_score": 0.8,
+      "total_score": 3.2,
+      "reasoning": "Combines anime aesthetics with cinematic storytelling for engaging ads."
+    }
+  },
+  "creation": {
+    "carousel_outline": [],
+    "caption": "Transforming products, cinematically.\nOur anime-inspired ads bring Indian small businesses to life. Learn how we create engaging visuals.",
+    "cta": "Follow us for daily creative insights!",
+    "hashtags": [
+      "AnimeInspiredAds",
+      "IndianSmallBusiness",
+      "CinematicStorytelling",
+      "AIAssistedCreative"
+    ],
+    "image_prompt": "A 9:16 portrait-oriented artwork featuring a fictional Indian product with an anime-inspired, cinematic transformation. The scene is set against a muted, gradient blue background with warm, golden lighting. The product, a vibrant, colorful spice box, is centered with a slight, dynamic camera angle, showcasing its intricate details and textures. The overall mood is lively, yet elegant, with a sense of sophistication.",
+    "alt_text": "A colorful, anime-inspired spice box against a gradient blue background with golden lighting."
+  },
+  "review": {
+    "status": "PASS",
+    "reasons": [
+      "Clear caption and CTA",
+      "Specific and feasible image prompt",
+      "Accurate alt text",
+      "Relevant hashtags"
+    ],
+    "timestamp": "2026-12-30T13:59:16.500538Z"
+  },
+  "prediction": {
+    "virality_score": 50,
+    "virality_label": "MEDIUM",
+    "virality_probability": 0.55,
+    "key_factors": [
+      "Relatable topic of small businesses",
+      "Unique anime-inspired visuals",
+      "Clear caption and CTA",
+      "Relevant hashtags"
+    ],
+    "risks": [
+      "Lack of timeliness and trending topic",
+      "Unclear target audience and language mix",
+      "Low engagement and reach in recent posts"
+    ],
+    "reasoning": "The post has a clear and concise caption, a unique anime-inspired visual, and relevant hashtags. However, it lacks a timely and trending topic, and the target audience and language mix are unclear. The recent posts have low engagement and reach, which may impact the virality of this post.",
+    "timestamp": "2026-12-30T13:59:21.739028Z"
+  },
+  "image": {
+    "provider": "cloudflare",
+    "prompt": "A 9:16 portrait-oriented artwork featuring a fictional Indian product with an anime-inspired, cinematic transformation. The scene is set against a muted, gradient blue background with warm, golden lighting. The product, a vibrant, colorful spice box, is centered with a slight, dynamic camera angle, showcasing its intricate details and textures. The overall mood is lively, yet elegant, with a sense of sophistication.",
+    "file_path": "images/2026/12/30/cloudflare_flux_135922_917824.jpg",
+    "metadata": {
+      "provider": "cloudflare",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "steps": 4,
+      "width": 1024,
+      "height": 1024,
+      "dimensions": "1024x1024",
+      "format": "JPEG",
+      "watermark": false,
+      "created_at": "2026-12-30T13:59:22Z",
+      "chain_tried": []
+    }
+  },
+  "publish": null,
+  "fallbacks": [],
+  "revisions": 0,
+  "experiment": {
+    "id": 1,
+    "arm": "control",
+    "variable": "hook-style"
+  }
+}
