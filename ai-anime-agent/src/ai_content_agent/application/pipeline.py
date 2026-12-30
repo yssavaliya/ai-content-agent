@@ -782,6 +782,19 @@ class ContentPipeline:
             media_url = self._prepare_media(image, run_id)
             image["media_url"] = media_url
             self._save_package(package, package_path)
+        elif self.publisher.name == "dry-run":
+            image = package["image"]
+            image["headline"] = self._headline(str((package.get("creation") or {}).get("caption", "")))
+            source_image = Path(image["file_path"])
+            if source_image.is_file() and source_image.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                video_path = render_reel(
+                    source_image,
+                    Path("images") / "reels" / f"{run_id}.mp4",
+                    image["headline"],
+                )
+                image["video_path"] = str(video_path)
+                image["media_type"] = "video"
+            self._save_package(package, package_path)
 
         started = time.monotonic()
         try:
