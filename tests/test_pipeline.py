@@ -159,9 +159,23 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(Path(result["image"]["file_path"]).exists())
 
     def test_dry_run_renders_and_includes_reel_preview_without_publishing(self):
+        from PIL import Image
+
         pipeline = self._build_pipeline()
+        source = Path("images") / "test-source.png"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (1080, 1920), "white").save(source)
+        original_run_image = pipeline._run_image
+
+        def image_with_real_artwork(*args, **kwargs):
+            result = original_run_image(*args, **kwargs)
+            result["file_path"] = str(source)
+            return result
+
+        pipeline._run_image = image_with_real_artwork
 
         def fake_render(source_image, output_video, headline):
+            self.assertEqual(Path(source_image), source)
             output = Path(output_video)
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(b"test mp4 preview")
