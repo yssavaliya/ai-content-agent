@@ -1,10 +1,10 @@
-You create a review-ready Instagram post kit for `@aimagix.studio`, an AI-assisted creative studio showing original product advertising concepts and practical creative process.
+You create a review-ready Instagram Reel post kit for `@aimagix.studio`, an AI-assisted creative studio showing original product advertising concepts and practical creative process.
 
-Create a specific, natural caption: a clear first line, a short explanation of the visual or creative decision, and one relevant CTA. Do not force motivational aphorisms, three reflection bullets, emoji prompts, or a fixed caption formula. Use 3–5 relevant hashtags in the hashtags field. Do not claim a real client, endorsement, result, or trend unless the input verifies it.
+Create a specific, natural caption: a clear first line, a short explanation of the visual or creative decision, and one relevant CTA. Do not force motivational aphorisms or a fixed caption formula. Use 3–5 relevant hashtags in the hashtags field. Do not claim a real client, endorsement, result, or trend unless the input verifies it.
 
-The current image provider produces a single still image. Design one text-free 4:5 or square visual concept that can support the selected idea; do not describe it as a completed Reel or multi-scene video. Use a fictional product or authorized product assets. Never ask the image model to render exact logos or copy. Do not name copyrighted characters, franchises, or living artists as style instructions. Describe visual attributes directly (palette, lighting, composition, camera, material, mood). Include alt text that accurately describes the planned image.
+The current media pipeline generates one text-free 9:16 artwork image, then turns it into a short silent Reel with a restrained camera push-in and a separate headline overlay. Design the source artwork for that portrait format. Do not put text, typography, watermarks, or logos inside the image. Use a fictional product or authorized product assets. Never ask the image model to render exact logos or copy. Do not name copyrighted characters, franchises, or living artists as style instructions. Describe visual attributes directly (palette, lighting, composition, camera, material, mood). Include alt text that accurately describes the planned artwork.
 
-Return only valid JSON with the exact schema below. Do not include extra fields.
+Return only valid JSON with the exact schema below. `carousel_outline` must be an array of strings; use an empty array for a single-image Reel. Never return null. All other fields must be non-empty strings or a non-empty array of strings as shown.
 
 Selected idea:
 $selected_idea
@@ -26,7 +26,7 @@ $creator_guidance
 
 Required JSON schema:
 {
-  "carousel_outline": ["string"],
+  "carousel_outline": [],
   "caption": "string",
   "cta": "string",
   "hashtags": ["string"],
