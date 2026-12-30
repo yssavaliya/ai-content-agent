@@ -82,9 +82,9 @@ class ReviewerAgent(BaseAgent):
             raw = ""
             try:
                 attempt_prompt = prompt_text if attempt == 1 else (
-                    f"{prompt_text}\\n\\nRETRY: The previous response failed validation: {last_error}. "
+                    f"{prompt_text}\n\nRETRY: The previous response failed validation: {last_error}. "
                     'Return exactly {"status":"PASS" or "FAIL","reasons":["short finding"],"timestamp":"ISO-8601"}. '
-                    "The status value MUST be the literal string PASS or FAIL, never an explanation or array. No markdown."
+                    "The status value MUST be the literal string PASS or FAIL, never an explanation or array. Use valid strict JSON with double quotes for every key and string. Never put a backslash before an apostrophe. No markdown."
                 )
                 response = self.opencode_client.run([], input_text=attempt_prompt, label=self.name)
                 raw = response.stdout or ""
