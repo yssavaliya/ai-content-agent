@@ -161,7 +161,8 @@ class BufferPublisher(Publisher):
 
         Raises PublishUnavailable for plan limits and RuntimeError for failures no other mode can fix.
         """
-        instagram_meta: dict[str, Any] = {"type": "post", "shouldShareToFeed": True}
+        is_reel = getattr(self, "_is_reel", False)
+        instagram_meta: dict[str, Any] = {"type": "reel" if is_reel else "post", "shouldShareToFeed": True}
         if first_comment:
             instagram_meta["firstComment"] = first_comment
         variables: dict[str, Any] = {
@@ -170,7 +171,7 @@ class BufferPublisher(Publisher):
                 "text": caption,
                 "schedulingType": "automatic",
                 "mode": mode,
-                "assets": [{"image": {"url": media_url}}],
+                "assets": [{"video": {"url": media_url, "metadata": {"thumbnailOffset": 1000}}}] if is_reel else [{"image": {"url": media_url}}],
                 "metadata": {"instagram": instagram_meta},
             }
         }
@@ -219,16 +220,16 @@ class BufferPublisher(Publisher):
         creation = package.get("creation") or {}
         caption = build_caption(creation.get("caption", ""), creation.get("hashtags"))
 
-        # Conversation-seeding first comment to build early engagement
-        first_comment = creation.get("first_comment")
-        if not first_comment:
+        # Instagram Reels do not support a first comment through Buffer's API.
+        is_reel = (package.get("image") or {}).get("media_type") == "video"
+        self._is_reel = is_reel
+        first_comment = None if is_reel else creation.get("first_comment")
+        if not first_comment and not is_reel:
             cta = creation.get("cta") or ""
             if cta:
-                first_comment = f"Drop your thoughts below 👇 {cta}"
+                first_comment = f"Drop your thoughts below {cta}"
             else:
-                first_comment = (
-                    "Drop your thoughts below 👇 What is the #1 project or skill you are locking into this week? ⚔️"
-                )
+                first_comment = "Tell us what you would like to see next."
 
         channel_id = self._resolve_channel_id()
         if not channel_id:
