@@ -26,7 +26,8 @@ from ..opencode.context import set_run_id
 from ..prompts.manager import PromptManager
 from ..providers.image import ImageProviderRegistry
 from ..providers.image.base import BaseImageProvider, ImageRequest
-from ..publish.hosting import GitHubRawImageHost, MediaHostingError, convert_to_jpeg
+from ..publish.hosting import GitHubRawImageHost, MediaHostingError
+from ..reel import render_reel
 from ..publish.buffer_status import fetch_status
 from ..publish.provider import PublishResult, Publisher, PublishUnavailable
 from ..publish.providers.dry_run import DryRunPublisher
@@ -752,7 +753,7 @@ class ContentPipeline:
         request = ImageRequest(
             prompt=creator_output["image_prompt"],
             brand_style="clean",
-            aspect_ratio="1:1",
+            aspect_ratio="9:16",
             headline=self._headline(str(creator_output.get("caption", ""))),
         )
         started = time.monotonic()
@@ -777,6 +778,7 @@ class ContentPipeline:
     ) -> dict[str, Any]:
         if self.publisher.name in {"instagram", "buffer"}:
             image = package["image"]
+            image["headline"] = self._headline(str((package.get("creation") or {}).get("caption", "")))
             media_url = self._prepare_media(image, run_id)
             image["media_url"] = media_url
             self._save_package(package, package_path)
@@ -821,9 +823,10 @@ class ContentPipeline:
                 raise MediaHostingError(
                     "MEDIA_HOST=github requires MEDIA_HOST_REPO and MEDIA_HOST_TOKEN"
                 )
-            jpeg_path = convert_to_jpeg(
+            video_path = render_reel(
                 Path(image["file_path"]),
-                Path("images") / "jpeg" / f"{run_id}.jpg",
+                Path("images") / "reels" / f"{run_id}.mp4",
+                self._headline(str(image.get("headline") or "")),
             )
             host = GitHubRawImageHost(
                 repo=settings.media_host_repo,
@@ -831,7 +834,10 @@ class ContentPipeline:
                 branch=settings.media_host_branch,
                 base_path=settings.media_host_path,
             )
-            hosted = host.upload(jpeg_path, f"{run_id}/{jpeg_path.name}")
+            hosted = host.upload(video_path, f"{run_id}/{video_path.name}")
+            image["video_path"] = str(video_path)
+            image["media_type"] = "video"
+            image["media_url"] = hosted.url
             return hosted.url
         raise MediaHostingError(f"Unsupported MEDIA_HOST for Instagram publishing: {settings.media_host!r}")
 

@@ -34,7 +34,7 @@ class CloudflareImageProvider(BaseImageProvider):
     """
 
     name = "cloudflare"
-    _ASPECTS = {"1:1", "4:5", "16:9"}
+    _ASPECTS = {"1:1", "4:5", "9:16", "16:9"}
 
     def __init__(
         self,
@@ -87,6 +87,8 @@ class CloudflareImageProvider(BaseImageProvider):
 
         url = f"{API_BASE}/{self.account_id}/ai/run/{self.model}"
         headers = {"Authorization": f"Bearer {self.api_token}", "Content-Type": "application/json"}
+        # FLUX.1 Schnell ignores/rejects explicit width and height; keep its native square output.
+        # The Reel renderer crops a deliberately center-composed image into the 9:16 canvas.
         body = {"prompt": self._prompt(request.prompt), "steps": self.steps}
         last_error = "no attempt made"
         for attempt in range(1, self.max_attempts + 1):
