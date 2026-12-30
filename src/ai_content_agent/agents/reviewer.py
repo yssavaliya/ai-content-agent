@@ -105,7 +105,7 @@ class ReviewerAgent(BaseAgent):
             if field not in payload:
                 raise ValueError(f"Missing required reviewer field: {field}")
 
-        if payload["status"] not in {"PASS", "FAIL"}:
+        if not isinstance(payload["status"], str) or payload["status"] not in {"PASS", "FAIL"}:
             raise ValueError("status must be either PASS or FAIL")
 
         if payload["status"] == "PASS" and payload["reasons"] == []:
