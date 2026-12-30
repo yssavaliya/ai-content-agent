@@ -90,7 +90,12 @@ class CreatorAgent(BaseAgent):
         for attempt in range(1, self.max_attempts + 1):
             raw = ""
             try:
-                response = self.opencode_client.run([], input_text=prompt_text, label=self.name)
+                attempt_prompt = prompt_text if attempt == 1 else (
+                    f"{prompt_text}\\n\\nRETRY: The previous draft failed validation: {last_error}. "
+                    "Rewrite the caption so its first non-empty line is a concise hook of at most 140 characters. "
+                    "Put any supporting caption text on later lines. Return the complete required JSON object only."
+                )
+                response = self.opencode_client.run([], input_text=attempt_prompt, label=self.name)
                 raw = response.stdout or ""
                 payload = json.loads(extract_json_text(raw))
                 validated = self._validate_payload(payload)
