@@ -1,0 +1,149 @@
+{
+  "run_id": "6cfa1af3",
+  "research": {
+    "recommended_topic": "Cinematic Product Storytelling for Indian Small Businesses with Anime Aesthetics and AI-Assisted Creative Workflows",
+    "audience_problem": "Indian small businesses struggle to create distinctive product visuals",
+    "why_now": "The intersection of anime aesthetics and AI-assisted creative workflows offers a unique opportunity for Indian small businesses to stand out",
+    "hook": "Transforming everyday products into cinematic stories",
+    "supporting_points": [
+      "Anime aesthetics can add an edge to product visuals",
+      "AI-assisted creative workflows can streamline the production process"
+    ],
+    "trend_signals": [],
+    "candidate_topics": [
+      "Cinematic Product Storytelling",
+      "Anime Aesthetics in Advertising",
+      "AI-Assisted Creative Workflows"
+    ],
+    "confidence": 0.5,
+    "reasoning": "The combination of cinematic product storytelling, anime aesthetics, and AI-assisted creative workflows aligns with the brand's mission and tone, and addresses the audience's problem of creating distinctive product visuals",
+    "timestamp": "2027-01-01T19:30:35.239737Z",
+    "research_id": 95
+  },
+  "planning": {
+    "ideas": [
+      {
+        "idea": "Anime-inspired spec ads for everyday Indian products with AI-generated visuals and cinematic storytelling",
+        "educational_score": 0.7,
+        "originality_score": 0.9,
+        "engagement_score": 0.8,
+        "relevance_score": 0.8,
+        "reasoning": "Combines anime aesthetics with AI-assisted workflows to create unique product visuals"
+      },
+      {
+        "idea": "Before-and-after Reels showcasing AI-assisted transformations of Indian small business products into anime-style characters",
+        "educational_score": 0.6,
+        "originality_score": 0.7,
+        "engagement_score": 0.7,
+        "relevance_score": 0.7,
+        "reasoning": "Highlights the potential of AI-assisted creative workflows for product visualization"
+      },
+      {
+        "idea": "Time-lapse videos of Indian artists creating anime-inspired product illustrations with AI-generated prompts and style transfer",
+        "educational_score": 0.8,
+        "originality_score": 0.6,
+        "engagement_score": 0.6,
+        "relevance_score": 0.6,
+        "reasoning": "Showcases the intersection of human creativity and AI-assisted workflows"
+      }
+    ],
+    "selected_idea": {
+      "idea": "Anime-inspired spec ads for everyday Indian products with AI-generated visuals and cinematic storytelling",
+      "educational_score": 0.7,
+      "originality_score": 0.9,
+      "engagement_score": 0.8,
+      "relevance_score": 0.8,
+      "total_score": 3.2,
+      "reasoning": "Combines anime aesthetics with AI-assisted workflows to create unique product visuals"
+    }
+  },
+  "creation": {
+    "carousel_outline": [],
+    "caption": "AI reimagines Indian products. \nOur anime-inspired spec ads bring everyday items to life. \nLearn how we create them.",
+    "cta": "Follow us for daily cinematic ad concepts",
+    "hashtags": [
+      "advertisingconcepts",
+      "animeinspired",
+      "indianproducts",
+      "aimagixstudio"
+    ],
+    "image_prompt": "A 9:16 portrait-format artwork of a fictional Indian snack food package with anime-inspired visuals, pastel colors, and soft lighting, set against a blurred cityscape background at dusk",
+    "alt_text": "A vertical artwork of a fictional Indian snack food package in anime style"
+  },
+  "review": {
+    "status": "PASS",
+    "reasons": [
+      "Clear caption and CTA",
+      "Relevant hashtags",
+      "Accurate alt text",
+      "Feasible visual direction"
+    ],
+    "timestamp": "2027-01-01T19:31:44.016360Z"
+  },
+  "prediction": {
+    "virality_score": 60,
+    "virality_label": "MEDIUM",
+    "virality_probability": 0.55,
+    "key_factors": [
+      "Unique blend of anime aesthetics and Indian products",
+      "Clear caption and CTA",
+      "Relevant hashtags"
+    ],
+    "risks": [
+      "Low engagement history of recent posts",
+      "Unclear target audience response to anime-inspired spec ads",
+      "Potential oversaturation of anime-style content"
+    ],
+    "reasoning": "The post's unique concept and clear direction are positives, but the account's low engagement history and unclear audience response to the content style are negatives. The use of relevant hashtags and a clear CTA are also positives.",
+    "timestamp": "2027-01-01T19:31:48.787111Z"
+  },
+  "image": {
+    "provider": "cloudflare",
+    "prompt": "A 9:16 portrait-format artwork of a fictional Indian snack food package with anime-inspired visuals, pastel colors, and soft lighting, set against a blurred cityscape background at dusk",
+    "file_path": "images/2027/01/01/cloudflare_flux_193150_588792.jpg",
+    "metadata": {
+      "provider": "cloudflare",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "steps": 4,
+      "width": 1024,
+      "height": 1024,
+      "dimensions": "1024x1024",
+      "format": "JPEG",
+      "watermark": false,
+      "created_at": "2027-01-01T19:31:50Z",
+      "chain_tried": []
+    },
+    "headline": "AI reimagines Indian products.",
+    "video_path": "images/reels/6cfa1af3.mp4",
+    "media_type": "video"
+  },
+  "publish": {
+    "provider": "dry-run",
+    "status": "dry-run",
+    "published_id": "dry-20270101193154",
+    "metadata": {
+      "package_path": "posts/publish_package_6cfa1af3.json",
+      "simulated": true,
+      "created_at": "2027-01-01T19:31:54Z",
+      "kit_path": "posts/post_kit_6cfa1af3.md"
+    }
+  },
+  "fallbacks": [],
+  "revisions": 0,
+  "experiment": {
+    "id": 1,
+    "arm": "control",
+    "variable": "hook-style"
+  },
+  "package_path": "posts/publish_package_6cfa1af3.json",
+  "timing": {
+    "research_ms": 6112,
+    "planner_ms": 60431,
+    "creator_ms": 4824,
+    "reviewer_ms": 3518,
+    "predictor_ms": 4769,
+    "image_ms": 1819,
+    "publish_ms": 3750,
+    "total_ms": 85223
+  }
+}
