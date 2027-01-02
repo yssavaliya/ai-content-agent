@@ -1,0 +1,152 @@
+{
+  "run_id": "9258545b",
+  "research": {
+    "recommended_topic": "Cinematic Product Storytelling for Indian Small Businesses with Anime Aesthetics and AI-Assisted Creative Workflows",
+    "audience_problem": "Indian small businesses and creators need affordable and distinctive product visuals that showcase their products in a compelling way",
+    "why_now": "The increasing popularity of short-form videos and the growing demand for unique and engaging content make it an ideal time to focus on cinematic product storytelling",
+    "hook": "Using AI-assisted creative workflows to create anime-inspired product visuals",
+    "supporting_points": [
+      "Indian small businesses need affordable and distinctive product visuals",
+      "Anime aesthetics can add a unique touch to product storytelling",
+      "AI-assisted creative workflows can streamline the content creation process"
+    ],
+    "trend_signals": [],
+    "candidate_topics": [
+      "Cinematic Product Storytelling for Indian Small Businesses",
+      "Modern Anime Aesthetics"
+    ],
+    "confidence": 0.8,
+    "reasoning": "The recommended topic combines the brand's focus on cinematic product storytelling, anime aesthetics, and AI-assisted creative workflows, making it a relevant and timely topic for the audience",
+    "timestamp": "2027-01-02T17:56:33.676706Z",
+    "research_id": 96
+  },
+  "planning": {
+    "ideas": [
+      {
+        "idea": "Anime-inspired product visuals with AI-assisted creative workflows for Indian small businesses and creators, showcasing products in a compelling cinematic story",
+        "educational_score": 0.9,
+        "originality_score": 0.8,
+        "engagement_score": 0.7,
+        "relevance_score": 0.9,
+        "reasoning": "Combines brand focus with audience needs"
+      },
+      {
+        "idea": "Before/after product transformation Reels with motion and framing to reward continued viewing",
+        "educational_score": 0.7,
+        "originality_score": 0.6,
+        "engagement_score": 0.8,
+        "relevance_score": 0.8,
+        "reasoning": "Applies useful creative principles"
+      },
+      {
+        "idea": "Spec ads with honest fictional concepts and 'not affiliated' disclaimers for real brand references",
+        "educational_score": 0.8,
+        "originality_score": 0.7,
+        "engagement_score": 0.6,
+        "relevance_score": 0.7,
+        "reasoning": "Makes process content specific and saves prompt choices"
+      }
+    ],
+    "selected_idea": {
+      "idea": "Anime-inspired product visuals with AI-assisted creative workflows for Indian small businesses and creators, showcasing products in a compelling cinematic story",
+      "educational_score": 0.9,
+      "originality_score": 0.8,
+      "engagement_score": 0.7,
+      "relevance_score": 0.9,
+      "total_score": 3.3,
+      "reasoning": "Combines brand focus with audience needs"
+    }
+  },
+  "creation": {
+    "carousel_outline": [],
+    "caption": "Cinematic ads made easy",
+    "cta": "Learn how we create original product visuals using AI-assisted workflows",
+    "hashtags": [
+      "AIassistedcreativity",
+      "productadvertising",
+      "indiansmallbusiness",
+      "cinematicstorytelling"
+    ],
+    "image_prompt": "A vertical 9:16 portrait format artwork featuring a fictional Indian product, such as a colorful spice box or a decorative tea set, with anime-inspired visual elements, warm golden lighting, and a shallow depth of field, set against a blurred, earthy background",
+    "alt_text": "A colorful, anime-inspired spice box with warm golden lighting, set against a blurred earthy background"
+  },
+  "review": {
+    "status": "PASS",
+    "reasons": [
+      "clear caption",
+      "specific CTA",
+      "relevant hashtags",
+      "accurate alt text",
+      "feasible visual direction"
+    ],
+    "timestamp": "2027-01-02T17:56:50.056411Z"
+  },
+  "prediction": {
+    "virality_score": 55,
+    "virality_label": "MEDIUM",
+    "virality_probability": 0.45,
+    "key_factors": [
+      "clear caption",
+      "specific CTA",
+      "relevant hashtags",
+      "feasible visual direction",
+      "timely topic of cinematic product storytelling"
+    ],
+    "risks": [
+      "low engagement history of recent posts",
+      "unclear target audience preferences",
+      "high competition in the product advertising space"
+    ],
+    "reasoning": "The post has a clear and concise caption, a specific call-to-action, and relevant hashtags, which are all positives for engagement. The topic of cinematic product storytelling is also timely and relevant. However, the account's recent posts have shown low engagement, and there is uncertainty around the target audience's preferences. Additionally, the product advertising space is highly competitive, which may make it challenging for the post to stand out.",
+    "timestamp": "2027-01-02T17:56:56.280604Z"
+  },
+  "image": {
+    "provider": "cloudflare",
+    "prompt": "A vertical 9:16 portrait format artwork featuring a fictional Indian product, such as a colorful spice box or a decorative tea set, with anime-inspired visual elements, warm golden lighting, and a shallow depth of field, set against a blurred, earthy background",
+    "file_path": "images/2027/01/02/cloudflare_flux_175657_766838.jpg",
+    "metadata": {
+      "provider": "cloudflare",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "steps": 4,
+      "width": 1024,
+      "height": 1024,
+      "dimensions": "1024x1024",
+      "format": "JPEG",
+      "watermark": false,
+      "created_at": "2027-01-02T17:56:57Z",
+      "chain_tried": []
+    },
+    "headline": "Cinematic ads made easy",
+    "video_path": "images/reels/9258545b.mp4",
+    "media_type": "video"
+  },
+  "publish": {
+    "provider": "dry-run",
+    "status": "dry-run",
+    "published_id": "dry-20270102175700",
+    "metadata": {
+      "package_path": "posts/publish_package_9258545b.json",
+      "simulated": true,
+      "created_at": "2027-01-02T17:57:00Z",
+      "kit_path": "posts/post_kit_9258545b.md"
+    }
+  },
+  "fallbacks": [],
+  "revisions": 0,
+  "experiment": {
+    "id": 1,
+    "arm": "control",
+    "variable": "hook-style"
+  },
+  "package_path": "posts/publish_package_9258545b.json",
+  "timing": {
+    "research_ms": 9877,
+    "planner_ms": 7949,
+    "creator_ms": 4903,
+    "reviewer_ms": 3523,
+    "predictor_ms": 6222,
+    "image_ms": 1489,
+    "publish_ms": 2708,
+    "total_ms": 36671
+  }
+}
